@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Ferme</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="topbar"><div class="topbar-inner"><div class="logo">France Simulation</div><div class="nav" id="sessionNav"></div></div></div>
+<div class="layout">
+  <section class="hero">
+    <h1 id="farmTitle">Ferme</h1>
+    <p class="muted">🧾 Devis / Factures • 📦 Stocks par ferme • 🚜 Demandes d’aide • 🔔 Notifications</p>
+  </section>
+  <section class="grid">
+    <div class="card span-4">
+      <h2>Changer le mot de passe</h2>
+      <div class="form-grid">
+        <div class="col-12"><input id="oldPwd" type="password" placeholder="Ancien mot de passe"></div>
+        <div class="col-12"><input id="newPwd" type="password" placeholder="Nouveau mot de passe"></div>
+        <div class="col-12"><input id="confirmPwd" type="password" placeholder="Confirmer le mot de passe"></div>
+        <div class="col-12"><button onclick="changePassword()">Enregistrer</button></div>
+      </div>
+    </div>
+    <div class="card span-8">
+      <h2>Stocks complets</h2>
+      <div id="stocksWrap"></div>
+    </div>
+
+    <div class="card span-12">
+      <h2>Créer une demande d’aide</h2>
+      <div class="form-grid">
+        <div class="col-4"><input id="requestTitle" placeholder="Titre de la demande"></div>
+        <div class="col-4"><input id="requestProduct" placeholder="Produit"></div>
+        <div class="col-4"><input id="requestQuantity" type="number" placeholder="Quantité"></div>
+        <div class="col-3">
+          <select id="requestUnit">
+            <option value="L">Litres</option>
+            <option value="M3">m³</option>
+            <option value="T">Tonnes</option>
+            <option value="BOTTE">Botte</option>
+          </select>
+        </div>
+        <div class="col-3">
+          <select id="requestRewardType" onchange="rewardTypeChanged()">
+            <option value="ARGENT">Argent</option>
+            <option value="RECOMPENSE">Récompense</option>
+          </select>
+        </div>
+        <div class="col-3" id="rewardMoneyWrap"><input id="requestRewardMoney" type="number" placeholder="Montant €"></div>
+        <div class="col-6 hidden" id="rewardTextWrap"><input id="requestRewardText" placeholder="Récompense"></div>
+        <div class="col-12"><textarea id="requestDetails" placeholder="Détails de la demande"></textarea></div>
+        <div class="col-12"><button onclick="createRequest()">Créer la demande</button></div>
+      </div>
+    </div>
+
+    <div class="card span-12">
+      <h2>Demandes d’aide</h2>
+      <div id="requestsList" class="list"></div>
+    </div>
+
+    <div class="card span-6">
+      <h2>Devis</h2>
+      <div class="form-grid">
+        <div class="col-4"><select id="quoteToFarm"></select></div>
+        <div class="col-4"><input id="quoteProduct" placeholder="Produit"></div>
+        <div class="col-4"><input id="quoteQuantity" type="number" placeholder="Quantité"></div>
+        <div class="col-4"><input id="quoteUnit" placeholder="Unité"></div>
+        <div class="col-4"><input id="quotePrice" type="number" placeholder="Prix unitaire"></div>
+        <div class="col-12"><button onclick="createQuote()">Créer le devis</button></div>
+      </div>
+      <div id="quotesList" class="list" style="margin-top:16px;"></div>
+    </div>
+
+    <div class="card span-6">
+      <h2>Factures</h2>
+      <div class="form-grid">
+        <div class="col-4"><select id="invoiceToFarm"></select></div>
+        <div class="col-4"><input id="invoiceProduct" placeholder="Produit"></div>
+        <div class="col-4"><input id="invoiceQuantity" type="number" placeholder="Quantité"></div>
+        <div class="col-4"><input id="invoiceUnit" placeholder="Unité"></div>
+        <div class="col-4"><input id="invoicePrice" type="number" placeholder="Prix unitaire"></div>
+        <div class="col-12"><button onclick="createInvoice()">Créer la facture</button></div>
+      </div>
+      <div id="invoicesList" class="list" style="margin-top:16px;"></div>
+    </div>
+
+    <div class="card span-12">
+      <h2>Notifications</h2>
+      <div id="notificationsList" class="list"></div>
+    </div>
+  </section>
+</div>
+<script src="app.js"></script>
+</body></html>

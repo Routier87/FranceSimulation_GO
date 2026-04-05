@@ -1,0 +1,16 @@
+
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Catalogue</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="topbar"><div class="topbar-inner"><div class="logo">France Simulation</div><div class="nav" id="sessionNav"></div></div></div>
+<div class="layout">
+  <section class="hero"><h1>Catalogue</h1><p class="muted">Catalogue concessionnaire + location.</p></section>
+  <section class="card">
+    <h2>Catégorie</h2>
+    <select id="catalogCategory" onchange="renderCatalog()"></select>
+  </section>
+  <section class="card" style="margin-top:16px;"><h2>Catalogue</h2><div id="catalogList" class="catalog-grid"></div></section>
+  <section class="card" style="margin-top:16px;"><h2>Location</h2><div id="rentalList" class="catalog-grid"></div></section>
+</div>
+<script src="app.js"></script>
+</body></html>

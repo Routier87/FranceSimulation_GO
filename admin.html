@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Panel Admin</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="topbar"><div class="topbar-inner"><div class="logo">France Simulation</div><div class="nav" id="sessionNav"></div></div></div>
+<div class="layout">
+  <section id="adminLoginBox" class="card">
+    <h2>Connexion Admin</h2>
+    <div class="form-grid">
+      <div class="col-12"><input id="adminUser" placeholder="Utilisateur"></div>
+      <div class="col-12"><input id="adminPass" type="password" placeholder="Mot de passe"></div>
+      <div class="col-12"><button onclick="loginAdmin()">Se connecter</button></div>
+    </div>
+  </section>
+
+  <section id="adminPanelBox" class="hidden">
+    <section class="hero">
+      <h1>Panel Admin</h1>
+      <p class="muted">Gestion complète : stocks personnalisés, catalogue et demandes.</p>
+    </section>
+    <section class="grid">
+      <div class="card span-6">
+        <h2>Ajouter un stock personnalisé</h2>
+        <input id="newStockName" type="text" placeholder="Exemple : Olives">
+        <button onclick="addCustomStock()">Ajouter ce stock</button>
+        <div id="stockListAdmin" class="list" style="margin-top:16px;"></div>
+      </div>
+      <div class="card span-6">
+        <h2>Ajouter au catalogue</h2>
+        <div class="form-grid">
+          <div class="col-12"><input id="adminName" placeholder="Nom du matériel"></div>
+          <div class="col-6"><select id="adminCategory"></select></div>
+          <div class="col-3"><input id="adminPrice" type="number" placeholder="Prix"></div>
+          <div class="col-3"><input id="adminHours" placeholder="Heures"></div>
+          <div class="col-12"><input id="adminImage" placeholder="URL image ou image importée"></div>
+          <div class="col-12"><input id="adminImageFile" type="file" accept="image/*"></div>
+          <div class="col-12"><div id="adminImagePreview" class="item"><span class="muted">Aperçu image</span></div></div>
+          <div class="col-12"><textarea id="adminToolInfo" placeholder="Description / outil"></textarea></div>
+          <div class="col-12"><button onclick="addCatalogItem()">Ajouter le matériel</button></div>
+        </div>
+      </div>
+      <div class="card span-12">
+        <h2>Catalogue enregistré</h2>
+        <div id="adminCatalogList" class="list"></div>
+      </div>
+      <div class="card span-12">
+        <h2>Demandes d’aide</h2>
+        <div id="adminRequestsList" class="list"></div>
+      </div>
+    </section>
+  </section>
+</div>
+<script src="app.js"></script>
+</body></html>
